@@ -2,8 +2,8 @@ object frmAutores: TfrmAutores
   Left = 0
   Top = 0
   Caption = 'Cadastro de Autores'
-  ClientHeight = 350
-  ClientWidth = 500
+  ClientHeight = 400
+  ClientWidth = 600
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
@@ -13,68 +13,113 @@ object frmAutores: TfrmAutores
   OnClose = FormClose
   OnCreate = FormCreate
   TextHeight = 15
-  object Panel1: TPanel
+  object pnlCadastro: TPanel
     Left = 0
     Top = 0
-    Width = 500
-    Height = 41
+    Width = 600
+    Height = 150
     Align = alTop
     TabOrder = 0
-    object DBNavigator1: TDBNavigator
-      Left = 10
-      Top = 8
-      Width = 240
-      Height = 25
+    object Label1: TLabel
+      Left = 24
+      Top = 24
+      Width = 11
+      Height = 15
+      Caption = 'ID'
+    end
+    object Label2: TLabel
+      Left = 24
+      Top = 70
+      Width = 33
+      Height = 15
+      Caption = 'Nome'
+    end
+    object DBEdit1: TDBEdit
+      Left = 24
+      Top = 45
+      Width = 50
+      Height = 23
+      DataField = 'id'
       DataSource = DataSource1
+      ReadOnly = True
       TabOrder = 0
+    end
+    object DBEdit2: TDBEdit
+      Left = 24
+      Top = 91
+      Width = 300
+      Height = 23
+      DataField = 'nome'
+      DataSource = DataSource1
+      TabOrder = 1
+    end
+  end
+  object pnlBotoes: TPanel
+    Left = 0
+    Top = 150
+    Width = 600
+    Height = 50
+    Align = alTop
+    TabOrder = 1
+    object btnNovo: TBitBtn
+      Left = 24
+      Top = 12
+      Width = 75
+      Height = 25
+      Caption = 'Novo'
+      TabOrder = 0
+      OnClick = btnNovoClick
+    end
+    object btnSalvar: TBitBtn
+      Left = 105
+      Top = 12
+      Width = 75
+      Height = 25
+      Caption = 'Salvar'
+      TabOrder = 1
+      OnClick = btnSalvarClick
+    end
+    object btnExcluir: TBitBtn
+      Left = 186
+      Top = 12
+      Width = 75
+      Height = 25
+      Caption = 'Excluir'
+      TabOrder = 2
+      OnClick = btnExcluirClick
+    end
+    object btnCancelar: TBitBtn
+      Left = 267
+      Top = 12
+      Width = 75
+      Height = 25
+      Caption = 'Cancelar'
+      TabOrder = 3
+      OnClick = btnCancelarClick
+    end
+    object btnSair: TBitBtn
+      Left = 348
+      Top = 12
+      Width = 75
+      Height = 25
+      Caption = 'Sair'
+      TabOrder = 4
+      OnClick = btnSairClick
     end
   end
   object DBGrid1: TDBGrid
     Left = 0
-    Top = 120
-    Width = 500
-    Height = 230
-    Align = alBottom
+    Top = 200
+    Width = 600
+    Height = 200
+    Align = alClient
     DataSource = DataSource1
-    TabOrder = 1
+    TabOrder = 2
     TitleFont.Charset = DEFAULT_CHARSET
     TitleFont.Color = clWindowText
     TitleFont.Height = -12
     TitleFont.Name = 'Segoe UI'
     TitleFont.Style = []
-  end
-  object DBEdit1: TDBEdit
-    Left = 24
-    Top = 72
-    Width = 50
-    Height = 23
-    DataField = 'id'
-    DataSource = DataSource1
-    ReadOnly = True
-    TabOrder = 2
-  end
-  object DBEdit2: TDBEdit
-    Left = 96
-    Top = 72
-    Width = 300
-    Height = 23
-    DataField = 'nome'
-    DataSource = DataSource1
-    TabOrder = 3
-  end
-  object Label1: TLabel
-    Left = 24
-    Top = 51
-    Width = 11
-    Height = 15
-    Caption = 'ID'
-  end
-  object Label2: TLabel
-    Left = 96
-    Top = 51
-    Width = 33
-    Height = 15
-    Caption = 'Nome'
   end
   object DataSource1: TDataSource
     DataSet = FDQuery1

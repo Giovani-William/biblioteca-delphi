@@ -7,7 +7,7 @@ uses
   FireDAC.Stan.Error, FireDAC.UI.Intf, FireDAC.Phys.Intf, FireDAC.Stan.Def,
   FireDAC.Stan.Pool, FireDAC.Stan.Async, FireDAC.Phys, FireDAC.Phys.PG,
   FireDAC.Phys.PGDef, FireDAC.VCLUI.Wait, Data.DB, FireDAC.Comp.Client,
-  FireDAC.Comp.UI;
+  FireDAC.Comp.UI, Vcl.Dialogs;
 
 type
   TDM = class(TDataModule)
@@ -43,7 +43,7 @@ begin
     FDConnection1.Connected := True;
   except
     on E: Exception do
-      Writeln('Error connecting to database: ' + E.Message);
+      ShowMessage('Error connecting to database: ' + E.Message);
   end;
 end;
 
